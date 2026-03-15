@@ -1,0 +1,35 @@
+# Privacy Policy (Stax)
+
+Effective date: 2026-03-15
+
+Stax is a local-first browser extension. **We do not collect, sell, or share personal information**.
+
+## Summary
+- No accounts.
+- No analytics/telemetry.
+- No remote backend.
+- Your collections and saved links stay on your device.
+
+## Data Stax stores (on your device)
+Stax stores:
+- Collections and cards (URLs, titles, and optional notes you add)
+- Settings and UI preferences
+- Optional page thumbnails (if enabled)
+
+Storage locations:
+- `chrome.storage.local` for core state
+- IndexedDB for thumbnails/blobs
+
+## Data Stax transmits
+Stax does **not** transmit your saved collections/cards to any developer-controlled server.
+
+Stax may load **website-provided icons (favicons)** to display a site’s icon on cards. If a favicon is fetched from the web, the request is made by your browser to that website (and may reveal standard network information like your IP address to that site). This is not data sent to us.
+
+## Permissions (why they’re needed)
+- `storage`: store your data locally
+- `tabs` + `activeTab`: save the active tab’s URL/title and optionally capture a thumbnail
+- `contextMenus`: right-click “Save to Stax” actions
+- `sidePanel`: open Stax in the browser side panel
+
+## Contact
+For privacy questions, open an issue in the project repository where you found this file.

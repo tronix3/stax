@@ -1,0 +1,26 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!--
+    Mark uses the 16pxls "stack" glyph (c) Paul Mackenzie, CC BY-SA 4.0.
+    Source saved as public/brand/stax-source.svg.
+  -->
+  <defs>
+    <linearGradient id="g" x1="18" y1="18" x2="110" y2="110" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22D3EE" />
+      <stop offset="0.55" stop-color="#A78BFA" />
+      <stop offset="1" stop-color="#F472B6" />
+    </linearGradient>
+    <filter id="s" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000000" flood-opacity="0.35" />
+    </filter>
+    <mask id="m">
+      <rect width="128" height="128" rx="28" fill="white" />
+      <g transform="translate(0 0) scale(8)">
+        <path d="M0 10l8 4 8-4v2l-8 4-8-4v-2zm0-4l8 4 8-4v2l-8 4-8-4V6zm8-6l8 4-8 4-8-4 8-4z" fill="black" />
+      </g>
+    </mask>
+  </defs>
+  <g filter="url(#s)">
+    <rect width="128" height="128" rx="28" fill="url(#g)" mask="url(#m)" />
+    <rect x="1.25" y="1.25" width="125.5" height="125.5" rx="26.75" stroke="rgba(255,255,255,0.18)" stroke-width="2.5" />
+  </g>
+</svg>
