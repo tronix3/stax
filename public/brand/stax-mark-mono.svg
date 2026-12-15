@@ -1,15 +1,1 @@
-<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <!--
-    Mark uses the 16pxls "stack" glyph (c) Paul Mackenzie, CC BY-SA 4.0.
-    Source saved as public/brand/stax-source.svg.
-  -->
-  <defs>
-    <mask id="m">
-      <rect width="128" height="128" rx="28" fill="white" />
-      <g transform="translate(0 0) scale(8)">
-        <path d="M0 10l8 4 8-4v2l-8 4-8-4v-2zm0-4l8 4 8-4v2l-8 4-8-4V6zm8-6l8 4-8 4-8-4 8-4z" fill="black" />
-      </g>
-    </mask>
-  </defs>
-  <rect width="128" height="128" rx="28" fill="currentColor" mask="url(#m)" />
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 136 152"><g fill="#12152C"><path d="M8 39 Q8 33 14 30 L57 8 Q64 4 71 8 L114 30 Q120 33 120 39 L120 52 Q120 56 114 59 L71 81 Q64 85 57 81 L14 59 Q8 56 8 52 Z"/><path d="M8 67 L58 90 Q64 94 70 90 L120 67 L120 79 Q120 83 114 86 L71 109 Q64 113 57 109 L14 86 Q8 83 8 79Z"/><path d="M8 94 L58 117 Q64 121 70 117 L120 94 L120 106 Q120 110 114 113 L71 135 Q64 139 57 135 L14 113 Q8 110 8 106Z"/></g></svg>
