@@ -1,6 +1,7 @@
 import type { Card, Collection, Id, StaxState } from "./types";
 
 export const STORAGE_KEY = "stax_state";
+export const RECOVERY_KEYS = ["stax_recovery", "stax_recovery_swap"] as const;
 
 export function clampIndex(index: number, length: number) {
   if (!Number.isFinite(index)) return 0;

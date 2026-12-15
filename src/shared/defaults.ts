@@ -7,7 +7,7 @@ function now() {
 export function createDefaultSettings(): Settings {
   return {
     capture: { enabled: true, maxWidth: 640, quality: 0.75, prefer: "screenshot" },
-    ui: { viewMode: "grid", theme: "dark" }
+    ui: { viewMode: "grid", theme: "dark", appearanceVersion: 3 }
   };
 }
 

@@ -6,7 +6,7 @@ export type Collection = {
   id: Id;
   parentId: Id | null;
   title: string;
-  color: string;
+  color: string | null;
   iconType: IconType;
   iconValue: string | null; // emoji or blobKey
   createdAt: number;
@@ -17,6 +17,7 @@ export type Card = {
   id: Id;
   collectionId: Id;
   url: string;
+  archivedBookmarklet?: string;
   title: string;
   description: string;
   tags: Id[];
@@ -43,7 +44,9 @@ export type Settings = {
   };
   ui: {
     viewMode: "grid" | "list";
-    theme: "dark" | "system";
+    theme: "light" | "dark" | "system";
+    appearanceVersion?: number;
+    defaultCollectionId?: Id | null;
   };
 };
 
