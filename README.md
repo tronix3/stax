@@ -29,13 +29,15 @@ Stax is a Chromium/Brave extension for building **visual, nested collections** o
 - **Visual cards** with title + icon + optional thumbnail
 - **Drag & drop** to reorder/move cards and collections
 - **Search** collections + cards
+- **Import bookmarks** from your browser or an exported HTML file, with preview and undo
+- **Export bookmarks** as browser-compatible HTML, Markdown, or a plain URL list. Use **Settings > Data** for a complete Stax JSON backup or recovery copy.
 - **Tabs section** to search open tabs and drag a tab into a collection to save it
 - **Local-first**: no accounts, no cloud sync
 
 ## How it works
 - Stax keeps your state in your browser:
-  - Core data in `chrome.storage.local`
-  - Thumbnails/blobs in IndexedDB
+  - Library, recovery data and image blobs in IndexedDB
+  - Catalog migration coordination in `chrome.storage.local`
 - When you save a tab, Stax stores the URL and title, and (optionally) a thumbnail.
 
 ## Install (unpacked)
@@ -56,6 +58,7 @@ Stax is a Chromium/Brave extension for building **visual, nested collections** o
   - Use the shortcut (default: `Ctrl+Shift+S`)
 - Drag cards to reorder or move them between collections.
 - Use the top search bar to find collections/cards quickly.
+- Open **Settings → Import bookmarks** to preview a browser or HTML source. Stax copies selected items and leaves native bookmarks unchanged.
 
 ## Permissions
 Stax requests only what it needs:
@@ -63,11 +66,12 @@ Stax requests only what it needs:
 - `tabs` + `activeTab`: read the active tab’s URL/title and capture a thumbnail when saving
 - `contextMenus`: add “Save to Stax” right‑click actions
 - `sidePanel`: open Stax in the browser side panel
+- Optional `bookmarks`: read the bookmark tree when you choose to import from this browser. You can disconnect it in Settings.
 
 ## Data & storage
 - **What’s stored:** collections, cards (URL + title + optional notes), settings, and optional thumbnails.
 - **Where it’s stored:** locally in your browser (`chrome.storage.local` + IndexedDB).
-- **Export/Import:** available in Options (JSON).
+- **Backup and restore:** use Settings → Data for Stax JSON. Use Settings → Import bookmarks for native or HTML bookmark files.
 
 ## Privacy policy
 Stax does **not** collect, sell, or transmit your personal data to the developer.
@@ -88,4 +92,5 @@ npm run icons
 
 ## Attribution
 - Datatype font is licensed under the SIL Open Font License (OFL). See `public/fonts/datatype/OFL.txt`.
+- Inter and Geist Mono are licensed under the SIL Open Font License (OFL). See `public/fonts/inter/OFL.txt` and `public/fonts/geist-mono/OFL.txt`.
 - The “stack” glyph used in the mark is from the 16pxls set by Paul Mackenzie (CC BY‑SA 4.0). Source: `public/brand/stax-source.svg`.

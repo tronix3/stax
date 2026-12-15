@@ -17,8 +17,8 @@ Stax stores:
 - Optional page thumbnails (if enabled)
 
 Storage locations:
-- `chrome.storage.local` for core state
-- IndexedDB for thumbnails/blobs
+- IndexedDB for the library, recovery copies, thumbnails, and custom folder images
+- `chrome.storage.local` for catalog migration coordination and any retained legacy data
 
 ## Data Stax transmits
 Stax does **not** transmit your saved collections/cards to any developer-controlled server.
@@ -30,6 +30,9 @@ Stax may load **website-provided icons (favicons)** to display a site’s icon o
 - `tabs` + `activeTab`: save the active tab’s URL/title and optionally capture a thumbnail
 - `contextMenus`: right-click “Save to Stax” actions
 - `sidePanel`: open Stax in the browser side panel
+- Optional `bookmarks` access lets Stax read your browser's bookmark folders when you choose native bookmark import. Stax copies selected items into its local library and leaves native bookmarks unchanged. You can remove access in Settings → Import bookmarks. HTML bookmark file import works without this permission.
+
+Stax processes bookmark previews and imports on your device. Import does not open bookmarks, fetch sites or favicon artwork, or send titles and URLs to a service. A preview can be kept locally until you cancel or complete the import, revoke native access, or the preview expires.
 
 ## Contact
 For privacy questions, open an issue in the project repository where you found this file.
