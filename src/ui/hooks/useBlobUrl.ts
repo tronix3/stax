@@ -10,12 +10,11 @@ export function useBlobUrl(blobKey: string | null | undefined): string | null {
     setUrl(null);
     if (!blobKey) return;
 
-    (async () => {
-      const blob = await getBlob(blobKey);
-      if (!blob) return;
+    void getBlob(blobKey).then(blob => {
+      if (!blob || revoked) return;
       objectUrl = URL.createObjectURL(blob);
-      if (!revoked) setUrl(objectUrl);
-    })();
+      setUrl(objectUrl);
+    }).catch(() => {});
 
     return () => {
       revoked = true;
