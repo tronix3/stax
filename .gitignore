@@ -3,3 +3,7 @@ dist
 .DS_Store
 .kiro/specs/stax-extension/
 
+
+# Built packages are published as release assets, not committed
+/*.zip
+releases/**/*.zip
