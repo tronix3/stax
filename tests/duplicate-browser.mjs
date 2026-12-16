@@ -227,12 +227,13 @@ export async function runDuplicateBrowser(context, mode) {
   const nativeAfterCleanup = await browser.page("chrome://bookmarks/");
   await until(() => nativeAfterCleanup.evaluate('!!chrome.bookmarks?.getTree'), "native tree after cleanup");
   assert.deepEqual(await nativeAfterCleanup.evaluate("chrome.bookmarks.getTree()"), nativeBefore);
-  await nativeAfterCleanup.close();
   const receipt = await takeValue(options, { type: "stax/duplicate_latest" });
   await app.command("ServiceWorker.enable", {});
   await app.command("ServiceWorker.stopAllWorkers", {});
   await until(async () => !(await browser.send("Target.getTargets")).targetInfos.some(target => target.type === "service_worker" && target.url === workerUrl), "worker stopped");
   assert.deepEqual(await takeValue(options, { type: "stax/duplicate_latest" }), receipt);
+  // Closing this tab brings a Stax page forward, and its refresh wakes the worker, so close it only after the stop check.
+  await nativeAfterCleanup.close();
   console.log("PASS categories, group review, stale edit protection, cleanup, intentional placements, live panel and worker restart");
 
   browser = await restart(browser);
@@ -249,6 +250,11 @@ export async function runDuplicateBrowser(context, mode) {
       else resolve(true);
     });
   })`);
+  // A page opened while Chrome still has the extension disabled stays on a "blocked" error page.
+  await until(() => extensions.evaluate(`new Promise(resolve => {
+    chrome.developerPrivate.getExtensionsInfo({includeDisabled:true, includeTerminated:true}, infos =>
+      resolve(infos.find(info => info.id === ${JSON.stringify(new URL(prefix).hostname)})?.state === "ENABLED"));
+  })`), "enabled extension after reload");
   app = await browser.page(prefix + "app.html");
   await until(() => app.evaluate('!!document.querySelector(".saveBar")'), "app after extension reload");
   assert.deepEqual(await saved(app), cleaned);
