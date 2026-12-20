@@ -4,6 +4,7 @@ import { useStaxStore } from "@/ui/store";
 import { Icon } from "@/ui/Icon";
 import { Panel } from "@/ui/pages/Panel";
 import { Popup } from "@/ui/pages/Popup";
+import { UpdateNotice } from "@/ui/WhatsNew";
 import { Options } from "@/ui/pages/Options";
 import { getChrome } from "@/shared/chrome";
 import { readLocalStorageBool, writeLocalStorageBool } from "@/ui/persist";
@@ -64,6 +65,7 @@ export function App({ mode }: { mode: EntryMode }) {
           {mode !== "options" && <a className="iconBtn" href="options.html" target="_blank" title="Settings" aria-label="Settings" onClick={e => { const c = getChrome(); if (c) { e.preventDefault(); c.runtime.openOptionsPage(); } }}><Icon name="settings" /></a>}
         </div>
       </header>
+      {isExtension && mode !== "options" && <UpdateNotice />}
       {workspace && <div className="searchWrap" role="search"><Icon name="search" /><input ref={searchRef} className="searchInput" type="search" aria-label="Search folders and cards" placeholder="Search folders and cards" value={query} onChange={e => setQuery(e.target.value)} /><kbd className="kbd">Ctrl K</kbd></div>}
       {!isExtension && <div className="previewNotice">Preview mode · Load the extension to save and organize your tabs.</div>}
       {error && <div className="notice noticeError" role="alert">{error}<button className="btn" onClick={refresh}>Try again</button></div>}

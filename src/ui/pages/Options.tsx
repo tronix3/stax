@@ -2,6 +2,8 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useStaxStore } from "@/ui/store";
 import { getChrome } from "@/shared/chrome";
 import { Icon } from "@/ui/Icon";
+import { NOTES_VERSION } from "@/shared/release";
+import { WhatsNew } from "@/ui/WhatsNew";
 import { BookmarkImport } from "./BookmarkImport";
 import type { RecoveryInfo } from "@/shared/messages";
 import { MAX_RESTORE_FILE_BYTES } from "@/shared/libraryValidation";
@@ -55,8 +57,9 @@ export function Options({ onDuplicates }: { onDuplicates: () => void }) {
   }, [chromeApi, request]);
 
   useEffect(() => {
-    if (window.location.hash !== "#bookmark-import") return;
-    const frame = window.requestAnimationFrame(() => document.getElementById("bookmark-import")?.scrollIntoView());
+    const hash = window.location.hash;
+    if (hash !== "#bookmark-import" && hash !== "#whats-new") return;
+    const frame = window.requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView());
     return () => window.cancelAnimationFrame(frame);
   }, []);
 
@@ -96,7 +99,7 @@ export function Options({ onDuplicates }: { onDuplicates: () => void }) {
           </div>
         )}
 
-        <div className="optionsLayout"><nav className="optionsNav" aria-label="Settings sections"><a href="#appearance"><Icon name="sun" />Appearance</a><a href="#saving"><Icon name="plus" />Saving</a><a href="#shortcuts"><Icon name="sidebar" />Shortcuts</a><a href="#bookmark-import"><Icon name="folder" />Bookmarks</a><a href="#data"><Icon name="layers" />Data</a><a href="#about"><Icon name="layers" />About</a></nav>
+        <div className="optionsLayout"><nav className="optionsNav" aria-label="Settings sections"><a href="#appearance"><Icon name="sun" />Appearance</a><a href="#saving"><Icon name="plus" />Saving</a><a href="#shortcuts"><Icon name="sidebar" />Shortcuts</a><a href="#bookmark-import"><Icon name="folder" />Bookmarks</a><a href="#data"><Icon name="layers" />Data</a><a href="#whats-new"><Icon name="open" />What’s new</a><a href="#about"><Icon name="layers" />About</a></nav>
         <div className="optionsGrid">
           <section className="optionsCard" id="appearance">
             <div className="optionsCardHeader"><h2 className="optionsCardTitle">Appearance</h2><div className="optionsCardDesc">Charcoal surfaces, mint accents. Make yourself at home.</div></div>
@@ -294,7 +297,8 @@ export function Options({ onDuplicates }: { onDuplicates: () => void }) {
               {status && <div className="muted" role="status" style={{ marginTop: 2 }}>{status}</div>}
             </div>
           </section>
-          <section className="optionsCard" id="about"><div className="optionsCardHeader"><h2 className="optionsCardTitle">About Stax</h2><div className="optionsCardDesc">Local-first collections for your tabs and links.</div></div><div className="optionsRows"><div className="optionRow"><div className="brandMark"><img className="brandLogo" src="./brand/stax-mark.svg" alt="" /><span className="brandText">Stax</span></div><span className="muted">Version {chromeApi?.runtime.getManifest().version ?? "0.1.1"}</span></div><p className="optionHelp">Your folders, saved links, and screenshots stay on this device. JSON backups include folders, cards, settings, and available custom folder images. Screenshot previews stay on this device.</p></div></section>
+          <WhatsNew />
+          <section className="optionsCard" id="about"><div className="optionsCardHeader"><h2 className="optionsCardTitle">About Stax</h2><div className="optionsCardDesc">Local-first collections for your tabs and links.</div></div><div className="optionsRows"><div className="optionRow"><div className="brandMark"><img className="brandLogo" src="./brand/stax-mark.svg" alt="" /><span className="brandText">Stax</span></div><span className="muted">Version {chromeApi?.runtime.getManifest().version ?? NOTES_VERSION}</span></div><p className="optionHelp">Your folders, saved links, and screenshots stay on this device. JSON backups include folders, cards, settings, and available custom folder images. Screenshot previews stay on this device.</p></div></section>
         </div></div>
       </div>
       {exportOpen && <ExportDialog scope={{ kind: "library" }} onClose={() => {

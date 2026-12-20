@@ -1064,6 +1064,21 @@ a.iconBtn {
   padding:12px 14px;
 }
 
+.updateNotice {
+  flex-shrink:0;
+  margin:0 16px 10px;
+  padding:8px 12px;
+}
+
+.updateNotice a { text-decoration:none; }
+.updateNotice strong { display:block; }
+.updateNotice strong, .releaseNotes a { color:var(--accent); text-decoration:underline; }
+.updateNotice button { font-size:19px; }
+.releaseNotes ul { margin:0; padding-left:18px; }
+.releaseNotes li + li { margin-top:10px; }
+.releaseNotes li::marker { color:var(--accent); }
+.releaseNotes .optionName { margin-bottom:4px; }
+
 .noticeError {
   border-color:var(--danger);
   margin:8px 12px;

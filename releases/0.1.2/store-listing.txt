@@ -1,0 +1,22 @@
+Save a page now and find it when you need it. Stax turns tabs and bookmarks into visual cards you can organize in nested collections. Keep the side panel open while you browse, or open the full library when you want room to sort.
+
+• Save the current tab from the toolbar, the right-click menu or a keyboard shortcut.
+• Search open tabs and save all the matches to one collection.
+• Drag cards between folders. Switch between a grid and a list.
+• Press Ctrl+K in your library to search saved links and folders.
+
+What’s new in Stax 0.1.2
+
+• A refreshed library, side panel, save popup and settings. Choose charcoal and mint, light, or your system theme.
+• Preview bookmarks from Chrome or an HTML file and choose what to copy. Stax leaves your browser bookmarks unchanged.
+• Review duplicate links before removing anything. You can undo the latest cleanup for seven days.
+• Export a collection or your library as bookmark HTML, Markdown or a plain list of URLs.
+• Keep custom folder images in your JSON backup. Stax saves a recovery copy before replacing your library.
+
+Your library stays on this device. No account or subscription required. Stax asks for bookmark access only when you choose to import directly from your browser. You can disconnect it in Settings or use an HTML file without granting access.
+
+What we’re working on
+
+Next up is tab snoozing so you can choose when a tab reopens. We’re also planning a quick-save inbox and a single search for saved links and open tabs.
+
+What would make Stax more useful to you? Send feature requests to stax@lavax.io.

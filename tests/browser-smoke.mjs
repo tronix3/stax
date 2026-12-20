@@ -589,15 +589,13 @@ try {
     .find(target => target.type === "service_worker" && target.url.startsWith("chrome-extension://") && target.url.endsWith("/background.js"))?.url, "the extension worker");
   const prefix = workerUrl.slice(0, workerUrl.lastIndexOf("/") + 1);
   let app = await browser.page(prefix + "app.html");
-  if (!previous) await until(() => app.evaluate('!!document.querySelector(".saveBar")'), "the library");
+  if (!previous) {
+    await until(() => app.evaluate('!!document.querySelector(".saveBar")'), "the library");
+    assert.equal(await app.evaluate('!!document.querySelector(".updateNotice")'), false);
+  }
   if (previous) {
     const fixture = await createLegacyFixture(app);
     await browser.close();
-    await cp(build, extension, { recursive: true, force: true });
-    const manifestPath = join(extension, "manifest.json");
-    const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
-    manifest.version = "0.1.2";
-    await writeFile(manifestPath, JSON.stringify(manifest));
     browser = startChrome();
     await browser.send("Browser.getVersion");
     const manager = await browser.page("chrome://extensions/");
@@ -607,12 +605,16 @@ try {
       chrome.developerPrivate.getExtensionsInfo({includeDisabled:true, includeTerminated:true}, infos =>
         resolve(infos.find(info => info.id === ${JSON.stringify(extensionId)})));
     })`);
-    await until(findInstalled, "prior extension registration");
+    const prior = await until(findInstalled, "prior extension registration");
+    // Replace the files only after the browser has registered the old version.
+    const manifest = JSON.parse(await readFile(join(build, "manifest.json"), "utf8"));
+    assert.notEqual(prior.version, manifest.version);
+    await cp(build, extension, { recursive: true, force: true });
     await manager.evaluate(`chrome.developerPrivate.reload(${JSON.stringify(extensionId)}, {failQuietly:true})`);
     try {
       await until(async () => {
         const info = await findInstalled();
-        return info?.state === "ENABLED" && info.version === "0.1.2";
+        return info?.state === "ENABLED" && info.version === manifest.version;
       }, "updated extension registration");
     } catch (error) {
       throw new Error(`${error.message} ${JSON.stringify(await findInstalled())}`);
@@ -623,6 +625,7 @@ try {
     assert.equal(initialized.ok, true, initialized.error);
     await until(() => app.evaluate('!!document.querySelector(".saveBar")'), "migrated workspace", 60_000);
     const migrationAndStartupMs = Math.round(performance.now() - started);
+    await until(() => app.evaluate('!!document.querySelector(".updateNotice")'), "upgrade notice");
     assert.deepEqual(await saved(app), fixture.populated);
     assert.deepEqual(await legacySaved(app), fixture.originalLegacy);
     assert.ok((await catalogInfo(app)).version >= 2);
@@ -660,6 +663,25 @@ try {
         console.log("PASS archived bookmarklet remains visible and does not open a tab");
       }
     }
+  }
+  if (!baseline && !benchmark && !bookmarkMode && !exportMode && !duplicateMode) {
+    const notice = page => page.evaluate('!!document.querySelector(".updateNotice")');
+    const settings = await browser.page(prefix + "options.html#whats-new");
+    await until(() => settings.evaluate(`document.querySelector("#whats-new")?.getBoundingClientRect().top < innerHeight &&
+      document.querySelector("#notes-title")?.textContent.includes(chrome.runtime.getManifest().version) &&
+      document.querySelector('#whats-new a[href="mailto:stax@lavax.io"]')?.textContent === "stax@lavax.io"`), "visible release notes and feature request link");
+    await until(async () => !(await notice(app)), "read notice cleared across surfaces");
+    await settings.close();
+    const popup = await browser.page(prefix + "popup.html");
+    await until(() => popup.evaluate('!!document.querySelector(".popupSave")'), "popup ready");
+    assert.equal(await notice(popup), false);
+    await app.evaluate('chrome.storage.local.set({stax_pending_release: chrome.runtime.getManifest().version})');
+    await until(() => notice(popup), "popup update notice");
+    assert.equal(await popup.evaluate('document.querySelector(".updateNotice a").href'), prefix + "options.html#whats-new");
+    await popup.evaluate('document.querySelector(".updateNotice button").click()');
+    await until(() => app.evaluate('chrome.storage.local.get("stax_pending_release").then(v => !v.stax_pending_release)'), "dismissal saved");
+    await popup.close();
+    console.log("PASS release notes, email link and notice dismissal");
   }
   if (duplicateMode) {
     await runDuplicateBrowser({ browser, app, prefix, profile, workerUrl, until, upload, sampleLibrary, catalogInfo, saved, inspect,
@@ -805,7 +827,8 @@ try {
 
     await clickFolder(rootTitle);
     await until(async () => !(await hasFolderRow("Nested smoke folder")), "expanded ancestor collapses when selected");
-    assert.deepEqual(await subfolderNames(), ["Nested smoke folder"]);
+    const children = nested.childCollectionIdsByParentId[root].map(id => nested.collectionsById[id].title);
+    assert.deepEqual(await subfolderNames(), children);
     await clickFolder(rootTitle);
     await until(() => hasFolderRow("Nested smoke folder"), "top-level folder reopens");
     await clickFolder("Concurrent folder 0");
@@ -931,7 +954,8 @@ try {
     const reloaded = await browser.page(prefix + "app.html");
     await until(() => reloaded.evaluate('!!document.querySelector(".saveBar")'), "library after extension manager reload");
     assert.equal(countRace(await saved(reloaded)), 8);
-    console.log("PASS same-browser extension reload preserves all eight folders");
+    assert.equal(await reloaded.evaluate('!!document.querySelector(".updateNotice")'), false);
+    console.log("PASS same-browser extension reload preserves all eight folders and dismissed notice");
   }
   }
 } finally {

@@ -8,6 +8,7 @@ import { catalogDouble } from "./catalog-double.mjs";
 
 const require = createRequire(import.meta.url);
 const { build } = createRequire(require.resolve("vite/package.json"))("esbuild");
+const manifest = require("../public/manifest.json");
 const root = fileURLToPath(new URL("..", import.meta.url));
 const worker = (await build({
   absWorkingDir: root,
@@ -50,6 +51,7 @@ function startWorker(disk = {}, hooks = {}) {
   databases.set(disk, database);
   const catalog = catalogDouble(database, hooks);
   let handler;
+  let installed;
   let command;
   let menu;
   let removePermission;
@@ -96,7 +98,8 @@ function startWorker(disk = {}, hooks = {}) {
         id: "stax-test",
         getURL: path => origin + path,
         onMessage: { addListener: listener => { handler = listener; } },
-        onInstalled: event(),
+        getManifest: () => manifest,
+        onInstalled: { addListener: listener => { installed = listener; } },
         onStartup: event(),
         sendMessage: async message => { broadcasts.push(structuredClone(message)); }
       },
@@ -116,7 +119,7 @@ function startWorker(disk = {}, hooks = {}) {
   };
   runInNewContext(worker, context);
   return {
-    disk, database, catalog, broadcasts, command, menu,
+    disk, database, catalog, broadcasts, command, menu, installed,
     exportPortable: async id => structuredClone(await context.exportPortable(id)),
     serialize: (...args) => structuredClone(context.serializeLibrary(...args)),
     readBookmarkHtml: async file => structuredClone(await context.readBookmarkHtml(file)),
@@ -138,6 +141,24 @@ function startWorker(disk = {}, hooks = {}) {
 const createFolder = title => ({ type: "stax/create_collection", parentId: null, title });
 const folderTitles = state => Object.values(state.collectionsById).map(folder => folder.title);
 const current = async worker => (await worker.request({ type: "stax/get_state" })).state;
+
+test("only a Stax version upgrade queues release notes, independently of the library", async () => {
+  assert.equal(manifest.version, require("../package.json").version);
+  const worker = startWorker();
+  const library = await current(worker);
+  for (const details of [
+    { reason: "install" }, { reason: "chrome_update" },
+    { reason: "update", previousVersion: manifest.version }
+  ]) {
+    worker.installed(details);
+    await nextTurn();
+    assert.equal(worker.disk.stax_pending_release, undefined);
+  }
+  worker.installed({ reason: "update", previousVersion: "0.1.0" });
+  await nextTurn();
+  assert.equal(worker.disk.stax_pending_release, manifest.version);
+  assert.deepEqual(await current(startWorker(worker.disk)), library);
+});
 
 test("eight acknowledged concurrent folder creations all persist across worker restart", async () => {
   const worker = startWorker();

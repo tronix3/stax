@@ -1,8 +1,8 @@
 # Privacy Policy (Stax)
 
-Effective date: 2026-03-15
+Updated December 19, 2026
 
-Stax is a local-first browser extension. **We do not collect, sell, or share personal information**.
+Stax is a local-first browser extension. Stax does not send your library or browsing activity to us.
 
 ## Summary
 - No accounts.
@@ -18,7 +18,7 @@ Stax stores:
 
 Storage locations:
 - IndexedDB for the library, recovery copies, thumbnails, and custom folder images
-- `chrome.storage.local` for catalog migration coordination and any retained legacy data
+- `chrome.storage.local` for catalog migration, retained legacy data and the version number of any unread update notice
 
 ## Data Stax transmits
 Stax does **not** transmit your saved collections/cards to any developer-controlled server.
@@ -35,4 +35,4 @@ Stax may load **website-provided icons (favicons)** to display a site’s icon o
 Stax processes bookmark previews and imports on your device. Import does not open bookmarks, fetch sites or favicon artwork, or send titles and URLs to a service. A preview can be kept locally until you cancel or complete the import, revoke native access, or the preview expires.
 
 ## Contact
-For privacy questions, open an issue in the project repository where you found this file.
+For privacy questions or feature requests, email [stax@lavax.io](mailto:stax@lavax.io). The email link opens your mail app without attaching any library data. If you send a message, we receive your email address and what you choose to include.

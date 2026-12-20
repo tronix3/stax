@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Stax",
-  "description": "A supercharged, visual collections and bookmarks system.",
-  "version": "0.1.1",
+  "description": "Save tabs in visual collections, search your links, import bookmarks and clean up duplicates. Your library stays on this device.",
+  "version": "0.1.2",
   "icons": {
     "16": "brand/icon-16.png",
     "32": "brand/icon-32.png",

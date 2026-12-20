@@ -1,3 +1,4 @@
+import { NOTES_VERSION, PENDING_NOTES } from "@/shared/release";
 import type { Card, Id, Settings, StaxState } from "@/shared/types";
 import type { BookmarkRequest, DuplicateRequest, StaxRequest, StaxResponse } from "@/shared/messages";
 import { canMoveCollection, getCardIds, getChildCollectionIds, insertIntoArray } from "@/shared/stateOps";
@@ -410,7 +411,12 @@ async function createMenus() {
   await create({ id: "stax-save-link", title: "Save link to Stax", contexts: ["link"] });
 }
 
-chrome.runtime.onInstalled.addListener(() => {
+chrome.runtime.onInstalled.addListener(({ reason, previousVersion }) => {
+  if (reason === "update" && previousVersion && previousVersion !== NOTES_VERSION &&
+      chrome.runtime.getManifest().version === NOTES_VERSION) {
+    // An update notice is optional, including when legacy storage is at quota.
+    void chrome.storage.local.set({ [PENDING_NOTES]: NOTES_VERSION }).catch(() => {});
+  }
   // Menus are also created on startup; onInstalled can race with that in some browsers.
   // Keep this, but make menu creation idempotent and race-safe.
   void createMenusOnce();
